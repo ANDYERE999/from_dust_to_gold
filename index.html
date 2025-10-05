@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ch">
+<head>
+    <title>从夯到拉锐评……</title>
+</head>
+<style>
+    :root {
+        --bg-color: #faf8f3;
+        --bg-gradient: linear-gradient(135deg, #faf8f3 0%, #f5f1e8 100%);
+        --text-color: #2c3e50;
+        --title-color: #34495e;
+        --particle-color: rgba(139, 115, 85, 0.05);
+        --sidebar-bg: rgba(255, 255, 255, 0.7);
+        --sidebar-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+        --sidebar-text: #2c3e50;
+        --toggle-bg: rgba(255, 255, 255, 0.9);
+        --toggle-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        --table-bg: rgba(255, 255, 255, 0.95);
+        --table-border: rgba(0, 0, 0, 0.15);
+        --table-shadow: rgba(0, 0, 0, 0.18);
+        --cell-border: rgba(0, 0, 0, 0.08);
+        --tool-section-bg: rgba(102, 126, 234, 0.12);
+        --block-first: #d2191f;
+        --block-second: #ff6c13;
+        --block-third: #ffed6f;
+        --block-fourth: #fff2ca;
+        --block-fifth: #fefcff;
+    }
+    
+    body.dark-mode {
+        --bg-color: #1a1a1a;
+        --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        --text-color: #e0e0e0;
+        --title-color: #ffffff;
+        --particle-color: rgba(255, 255, 255, 0.03);
+        --sidebar-bg: rgba(35, 35, 35, 0.6);
+        --sidebar-shadow: -5px 0 25px rgba(0, 0, 0, 0.55);
+        --sidebar-text: #d9ddff;
+        --toggle-bg: rgba(60, 60, 60, 0.9);
+        --toggle-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        --table-bg: rgba(45, 45, 45, 0.95);
+        --table-border: rgba(255, 255, 255, 0.08);
+        --table-shadow: rgba(0, 0, 0, 0.6);
+        --cell-border: rgba(255, 255, 255, 0.12);
+        --tool-section-bg: rgba(102, 126, 234, 0.1);
+        --block-first: #8f1d22;
+        --block-second: #ba4a1d;
+        --block-third: #d3b350;
+        --block-fourth: #9f8b61;
+        --block-fifth: #4b4b4b;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        overflow-x: hidden;
+        padding: 20px;
+        color: var(--text-color);
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+    
+    /* 动态背景粒子效果 */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 50%, var(--particle-color) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, var(--particle-color) 0%, transparent 50%),
+            radial-gradient(circle at 50% 20%, var(--particle-color) 0%, transparent 50%);
+        animation: backgroundShift 15s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    @keyframes backgroundShift {
+        0%, 100% { opacity: 0.5; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.05); }
+    }
+    
+    /* 主容器 */
+    .main-container {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    h2 {
+        color: var(--title-color);
+        text-align: center;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        animation: titleGlow 3s ease-in-out infinite;
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+    
+    @keyframes titleGlow {
+        0%, 100% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+        50% { text-shadow: 0 0 15px rgba(139, 115, 85, 0.3), 2px 2px 4px rgba(0, 0, 0, 0.1); }
+    }
+    
+    body.dark-mode h2 {
+        animation: titleGlowDark 3s ease-in-out infinite;
+    }
+    
+    @keyframes titleGlowDark {
+        0%, 100% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+        50% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 2px 2px 4px rgba(0, 0, 0, 0.3); }
+    }
+    
+    table{
+        border-collapse: collapse;
+        border: 4px solid var(--table-border);
+        background: var(--table-bg);
+        box-shadow: 0 15px 45px var(--table-shadow);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .base-block{
+        width: 170px;
+        height: 120px;
+        text-align: center;
+        font-size: 40px;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: transform 0.3s ease;
+        color: inherit;
+    }
+    .base-block:hover {
+        transform: scale(1.05);
+    }
+    .first-block{
+        background-color: var(--block-first);
+    }
+    .second-block{
+        background-color: var(--block-second);
+    }
+    .third-block{
+        background-color: var(--block-third);
+    }
+    .fourth-block{
+        background-color: var(--block-fourth);
+    }
+    .fifth-block{
+        background-color: var(--block-fifth);
+    }
+    tr td{
+        border: 3px solid var(--cell-border);
+        width: 1000px;
+        transition: border-color 0.3s ease;
+        color: inherit;
+    }
+    #imagePreview img {
+        max-height: 118px;
+        width: auto;
+        cursor: move;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    
+    /* 右侧工具栏 */
+    .sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: 320px;
+        height: 100vh;
+        background: var(--sidebar-bg);
+        backdrop-filter: blur(18px) saturate(140%);
+        box-shadow: var(--sidebar-shadow);
+        padding: 20px;
+        transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--sidebar-text);
+        --pointer-x: 50%;
+        --pointer-y: 50%;
+    }
+    
+    .sidebar::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, 0.25), transparent 55%);
+        mix-blend-mode: screen;
+        transition: background 0.2s ease;
+        pointer-events: none;
+    }
+    
+    body.dark-mode .sidebar::before {
+        background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, 0.15), transparent 60%);
+        mix-blend-mode: lighten;
+    }
+    
+    .sidebar.hidden {
+        transform: translateX(100%);
+    }
+    
+    .sidebar-toggle {
+        position: fixed;
+        right: 20px;
+        top: 20px;
+        z-index: 1001;
+        background: var(--toggle-bg);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: var(--toggle-shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        transition: all 0.3s ease, opacity 0.3s ease;
+    }
+    
+    .sidebar-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .sidebar-toggle.auto-hidden {
+        opacity: 0;
+        transform: translateX(20px);
+        pointer-events: none;
+    }
+    
+    .sidebar h3 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+        transition: color 0.3s ease;
+    }
+    
+    body.dark-mode .sidebar h3 {
+        color: #8b9ef5;
+    }
+    
+    .sidebar input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+        background-color: rgba(255, 255, 255, 0.8);
+        color: inherit;
+    }
+    
+    .sidebar input[type="text"]:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+    
+    body.dark-mode .sidebar input[type="text"] {
+        border-color: rgba(255, 255, 255, 0.2);
+        background-color: rgba(60, 60, 60, 0.7);
+    }
+
+    button{
+        color: #ffffff;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 8px;
+        border: none;
+        padding: 12px 20px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        width: 100%;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    
+    .tool-section {
+        margin-bottom: 30px;
+        padding: 15px;
+        background: var(--tool-section-bg);
+        border-radius: 16px;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tool-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .theme-switch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+        color: inherit;
+    }
+
+    .theme-switch input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .theme-switch .slider {
+        position: relative;
+        width: 48px;
+        height: 26px;
+        background: rgba(102, 126, 234, 0.4);
+        border-radius: 999px;
+        transition: background 0.3s ease;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .theme-switch .slider::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 18px;
+        height: 18px;
+        background: #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .theme-switch input:checked + .slider {
+        background: rgba(102, 126, 234, 0.8);
+    }
+
+    .theme-switch input:checked + .slider::after {
+        transform: translateX(22px);
+    }
+
+    .theme-switch .theme-label {
+        font-size: 14px;
+        letter-spacing: 0.04em;
+    }
+
+    body.dark-mode .theme-switch .slider {
+        background: rgba(102, 126, 234, 0.35);
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-mode table th,
+    body.dark-mode table td {
+        color: #f2f2f2;
+    }
+
+    body.dark-mode button {
+        box-shadow: 0 4px 18px rgba(102, 126, 234, 0.4);
+    }
+
+    body.dark-mode .sidebar input[type="text"] {
+        color: #f1f1f1;
+    }
+
+    body.dark-mode .tool-section {
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body.dark-mode .base-block {
+        color: #f7f7f9;
+    }
+
+</style>
+<body>
+    <!-- 工具栏切换按钮 -->
+    <button class="sidebar-toggle" id="sidebarToggle">⚙️</button>
+    
+    <!-- 右侧工具栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="tool-section">
+            <h3>🎨 页面设置</h3>
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+                <span class="theme-label" id="themeLabel">浅色模式</span>
+            </label>
+        </div>
+
+        <div class="tool-section">
+            <h3>📝 更改标题</h3>
+            <input type="text" id="titleInput" placeholder="输入新标题">
+            <button id="changeTitleBtn">更改标题</button>
+        </div>
+        
+        <div class="tool-section">
+            <h3>🖼️ 上传图片</h3>
+            <button id="uploadBtn">选择图片</button>
+            <input type="file" id="imageUpload" accept="image/*" multiple style="display: none;">
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <h2>从夯到拉锐评……</h2>
+        <table id="1">
+            <tr>   
+                <th class="base-block first-block">夯</th>
+                <td class="data-block"></td>
+            </tr>
+            <tr>
+                <th class="base-block second-block">顶尖</th>
+                <td class="data-block"></td>
+            </tr>
+            <tr>
+                <th class="base-block third-block">人上人</th>
+                <td class="data-block"></td>
+            </tr>
+            <tr>
+                <th class="base-block fourth-block">NPC</th>
+                <td class="data-block"></td>
+            </tr>
+            <tr>
+                <th class="base-block fifth-block">拉完了</th>
+                <td class="data-block"></td>
+            </tr>
+        </table>
+
+        <div id="imagePreview" style="position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; min-height: 300px;"></div>
+    </div>
+    
+</body>
+<script>
+    const uploadBtn = document.getElementById('uploadBtn');
+    const imageUpload = document.getElementById('imageUpload');
+    const imagePreview = document.getElementById('imagePreview');
+    const changeTitleBtn = document.getElementById('changeTitleBtn');
+    const titleInput = document.getElementById('titleInput');
+    const titleH2 = document.querySelector('h2');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.checked = true;
+            themeLabel.textContent = '深色模式已开启';
+        } else {
+            document.body.classList.remove('dark-mode');
+            themeToggle.checked = false;
+            themeLabel.textContent = '浅色模式已开启';
+        }
+        localStorage.setItem('theme', mode);
+    }
+
+    // 工具栏切换功能
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebarToggle.classList.remove('auto-hidden');
+    });
+
+    themeToggle.addEventListener('change', () => {
+        applyTheme(themeToggle.checked ? 'dark' : 'light');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else if (prefersDark.matches) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+    });
+
+    const handleSystemThemeChange = (event) => {
+        const savedTheme = localStorage.getItem('theme');
+        if (!savedTheme) {
+            applyTheme(event.matches ? 'dark' : 'light');
+        }
+    };
+
+    if (typeof prefersDark.addEventListener === 'function') {
+        prefersDark.addEventListener('change', handleSystemThemeChange);
+    } else if (typeof prefersDark.addListener === 'function') {
+        prefersDark.addListener(handleSystemThemeChange);
+    }
+
+    // 玻璃面板光效跟随
+    sidebar.addEventListener('mousemove', (event) => {
+        const rect = sidebar.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        sidebar.style.setProperty('--pointer-x', `${x}%`);
+        sidebar.style.setProperty('--pointer-y', `${y}%`);
+    });
+
+    sidebar.addEventListener('mouseleave', () => {
+        sidebar.style.setProperty('--pointer-x', '50%');
+        sidebar.style.setProperty('--pointer-y', '50%');
+    });
+
+    // 设置按钮自动隐藏逻辑
+    let hideToggleTimeout;
+    const proximityThreshold = 140;
+
+    function scheduleToggleHide() {
+        clearTimeout(hideToggleTimeout);
+        hideToggleTimeout = setTimeout(() => {
+            sidebarToggle.classList.add('auto-hidden');
+        }, 1000);
+    }
+
+    function handlePointerMove(event) {
+        const rect = sidebarToggle.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const dx = event.clientX - centerX;
+        const dy = event.clientY - centerY;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance <= proximityThreshold) {
+            sidebarToggle.classList.remove('auto-hidden');
+            clearTimeout(hideToggleTimeout);
+        } else {
+            scheduleToggleHide();
+        }
+    }
+
+    window.addEventListener('pointermove', handlePointerMove);
+
+    sidebarToggle.addEventListener('mouseenter', () => {
+        sidebarToggle.classList.remove('auto-hidden');
+        clearTimeout(hideToggleTimeout);
+    });
+
+    sidebarToggle.addEventListener('focus', () => {
+        sidebarToggle.classList.remove('auto-hidden');
+        clearTimeout(hideToggleTimeout);
+    });
+
+    sidebarToggle.addEventListener('mouseleave', scheduleToggleHide);
+    sidebarToggle.addEventListener('blur', scheduleToggleHide);
+
+    scheduleToggleHide();
+
+    uploadBtn.addEventListener('click', () => {
+        imageUpload.click();
+    });
+
+    changeTitleBtn.addEventListener('click', () => {
+        if (titleInput.value.trim()) {
+            titleH2.textContent = titleInput.value;
+            titleInput.value = '';
+        }
+    });
+
+    imageUpload.addEventListener('change', (event) => {
+        const files = event.target.files;
+        for (let file of files) {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.position = 'relative';
+                    img.addEventListener('mousedown', startDrag);
+                    imagePreview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    });
+
+    let draggedElement = null;
+    let offsetX, offsetY;
+
+    function startDrag(e) {
+        draggedElement = e.target;
+        offsetX = e.clientX - draggedElement.offsetLeft;
+        offsetY = e.clientY - draggedElement.offsetTop;
+        draggedElement.style.position = 'absolute';
+        draggedElement.style.zIndex = '1000';
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', stopDrag);
+        e.preventDefault();
+    }
+
+    function drag(e) {
+        if (draggedElement) {
+            draggedElement.style.left = (e.clientX - offsetX) + 'px';
+            draggedElement.style.top = (e.clientY - offsetY) + 'px';
+        }
+    }
+
+    function stopDrag() {
+        if (draggedElement) {
+            draggedElement.style.zIndex = '1';
+            draggedElement = null;
+        }
+        document.removeEventListener('mousemove', drag);
+        document.removeEventListener('mouseup', stopDrag);
+    }
+</script>
+</html>
+
+</body>
+</html>
